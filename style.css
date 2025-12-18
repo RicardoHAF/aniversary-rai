@@ -1,0 +1,139 @@
+/* ===== RESET E CONFIGURAÇÃO BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff5f9e, #ff8ccf, #ffd1e8);
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+
+    font-family: 'Karla', sans-serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    margin: 1rem;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.3);
+    z-index: 2;
+}
+
+.couple {
+    font-size: clamp(3rem, 10vw, 5rem);
+    margin-bottom: 1rem;
+}
+
+/* ===== CARROSSEL ===== */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 1.5rem auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.carousel-slides .slide {
+    display: none;
+}
+
+.carousel-slides .slide.active {
+    display: block;
+}
+
+.carousel-slides img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.carousel-slides h1 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    margin-bottom: 1rem;
+}
+
+.carousel-slides p {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    padding: 1rem;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.6);
+    border: none;
+    color: #ff4f9a;
+    font-size: 1.8rem;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.carousel-btn.prev {
+    left: -7px;
+}
+
+.carousel-btn.next {
+    right: -7px;
+}
+
+/* ===== CORAÇÕES ANIMADOS ===== */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: rgba(255, 255, 255, 0.7);
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ===== MEDIA QUERIES ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel {
+        max-width: 300px;
+    }
+
+    .carousel-slides h1 {
+        font-size: 1.8rem;
+    }
+
+    .carousel-slides p {
+        font-size: 1.15rem;
+    }
+}
